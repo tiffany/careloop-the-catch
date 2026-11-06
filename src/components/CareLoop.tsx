@@ -200,9 +200,13 @@ export default function CareLoop() {
                 </div>
               </div>
             )}
-            {result && scenario !== "main" && (
-              <button disabled={loading} onClick={() => analyze(docs, result.analysis)} className="mt-6 w-full rounded-full border border-ink px-4 py-2">
-                Re-read with new documents
+            {result && docs.some((d) => !result.meta.docIds.includes(d.id)) && (
+              <button
+                disabled={loading}
+                onClick={() => analyze(docs, result.analysis)}
+                className="mt-6 w-full rounded-full bg-ink px-4 py-3 font-semibold text-sheet shadow-[0_4px_0_var(--color-thread)] disabled:opacity-70"
+              >
+                {loading ? "Reading…" : "Re-read with new documents"}
               </button>
             )}
           </aside>
