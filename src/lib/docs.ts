@@ -23,5 +23,6 @@ export function loadSet(set: string): Doc[] {
   if (set === "main") return readDir("main");
   if (set === "calm") return readDir("calm-week");
   if (set === "updates") return readDir("updates");
+  if (set === "helen") return readDir("helen");
   return [];
 }

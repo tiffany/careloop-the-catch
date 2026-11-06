@@ -27,6 +27,7 @@ const LOOP_COLUMNS: { key: string; title: string; hint: string }[] = [
 export default function CareLoop() {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [updates, setUpdates] = useState<Doc[]>([]);
+  const [helen, setHelen] = useState<Doc[]>([]);
   const [result, setResult] = useState<Result | null>(null);
   const [history, setHistory] = useState<Result[]>([]);
   const [loading, setLoading] = useState(false);
@@ -40,6 +41,7 @@ export default function CareLoop() {
 
   useEffect(() => {
     fetch("/api/docs?set=updates").then((r) => r.json()).then((d) => setUpdates(d.docs));
+    fetch("/api/docs?set=helen").then((r) => r.json()).then((d) => setHelen(d.docs));
   }, []);
 
   async function loadSet(set: "main" | "calm") {
@@ -85,6 +87,14 @@ export default function CareLoop() {
     } finally {
       setLoading(false);
     }
+  }
+
+  async function addMany(us: Doc[]) {
+    const fresh = us.filter((u) => !docs.some((d) => d.id === u.id));
+    if (!fresh.length) return;
+    const next = [...docs, ...fresh];
+    setDocs(next);
+    await analyze(next, result?.analysis ?? null);
   }
 
   async function addUpdate(u: Doc) {
@@ -208,6 +218,19 @@ export default function CareLoop() {
                       </button>
                     );
                   })}
+                {helen.length > 0 && (() => {
+                  const added = helen.every((h) => docs.some((d) => d.id === h.id));
+                  return (
+                    <button
+                      disabled={added || loading}
+                      onClick={() => addMany(helen)}
+                      className="w-full rounded-sm border border-dashed border-ink/40 bg-transparent px-4 py-3 text-left text-sm hover:border-ink hover:bg-sheet disabled:border-solid disabled:border-line disabled:opacity-60"
+                    >
+                      <span className="font-medium">{added ? "Added" : "Add"} Helen&apos;s care ({helen.length} documents)</span>
+                      <span className="block text-muted">Maya&apos;s mother-in-law: oncology reminder, a text from Helen, a pharmacy notice</span>
+                    </button>
+                  );
+                })()}
                 </div>
               </div>
             )}
