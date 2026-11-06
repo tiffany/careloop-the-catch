@@ -141,7 +141,7 @@ export default function CareLoop() {
           <aside className="lg:sticky lg:top-6 lg:self-start">
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-semibold">
-                {scenario === "calm" ? "A calm week" : scenario === "main" ? "Maya's week: Lily's care" : "This week"}
+                {scenario === "calm" ? "A quiet week (control test)" : scenario === "main" ? "Maya's week: Lily's care" : "This week"}
               </h2>
               <span className="text-sm text-muted">{docs.length} documents</span>
             </div>
@@ -314,8 +314,9 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
           Load Maya&apos;s week
           <span className="block text-sm font-normal text-sheet/75">Lily&apos;s care, 8 documents</span>
         </button>
-        <button onClick={() => onLoad("calm")} className="rounded-full border border-ink px-6 py-4 text-lg">
-          Load a calm week
+        <button onClick={() => onLoad("calm")} className="rounded-full border border-ink px-6 py-3 text-left text-lg">
+          Try a quiet week
+          <span className="block text-sm text-muted">Nothing wrong. Does it stay calm?</span>
         </button>
         <button onClick={onPaste} className="px-3 py-4 text-lg underline underline-offset-4">
           Paste your own text
