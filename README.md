@@ -78,6 +78,16 @@ One live run of each scenario on 2026-11-06 (`claude-sonnet-5-5`). Full table wi
 - **Evaluated only on the synthetic scenarios in this repo.** We have not compared against a generic chatbot baseline and make no claim of outperforming one.
 - **Pasted documents** are analyzed live, but have no ground truth to check against.
 
+## Privacy, HIPAA and consent
+
+This prototype uses **synthetic data only** and is **not HIPAA-compliant**. It doesn't claim to be. Our understanding, which is not legal advice:
+
+- **Today:** there's no database. Documents live only in the browser tab and are sent to the Claude API for analysis. The API key stays server-side. Nothing is sent to anyone else, and nothing is shared, called or booked without the caregiver's approval.
+- **HIPAA scope:** HIPAA governs covered entities (providers, health plans, clearinghouses) and their business associates. A tool a family uses to organize its own documents is generally outside HIPAA, but consumer health apps can fall under the FTC Health Breach Notification Rule and state laws such as Washington's My Health My Data Act and California's CCPA/CPRA.
+- **If CareLoop worked with clinics or insurers,** it would likely become a business associate and need Business Associate Agreements, including with its AI provider (Anthropic offers HIPAA-eligible API arrangements under a BAA; terms to be confirmed).
+- **Consent differs by person:** a parent is generally a minor's personal representative (with state exceptions for some adolescent care). An adult such as Helen must authorize access herself, for example through patient-portal proxy access.
+- **A real version would need:** encryption at rest and in transit, family-controlled storage and deletion, minimum-necessary data handling, audit logs, per-person consent, and zero-retention model settings.
+
 ## Why this matters for women and economic mobility
 
 The invisible administrative work of caregiving (chasing referrals, decoding denials, reconciling a pharmacy text with a visit summary) falls disproportionately on women, and it is often what pushes a working mother to cut hours or step back from a career. Maya is holding her daughter's care and her mother-in-law's recovery at once; the cost isn't any single task but the vigilance of keeping every thread in her head. CareLoop is an illustrative workflow for carrying that vigilance: it surfaces the one connection that matters, shows its evidence, and leaves the decision with her. We make no quantified claims about time or money saved.
