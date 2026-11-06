@@ -1,0 +1,4 @@
+# The synthetic demo narrative
+Maya Chen is a fictional working mother managing Lily's care across multiple institutions. Eight unrelated-looking messages contain one consequential hidden dependency. The agency is the hidden connection, not the insurance appeal itself. The response should quote original evidence, list who owns next steps, propose one consolidated phone call for the caregiver's review, and treat unsupported facts as questions. A ninth document changes the plan; a tenth demonstrates caution about conflicting medication instructions.
+
+Women-impact framing: The invisible administrative coordination of caregiving disproportionately burdens women and can crowd out work and career opportunities. Do not invent quantified time or money savings. This is an illustrative workflow, not clinical, legal, or coverage advice.
