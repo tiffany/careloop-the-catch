@@ -8,6 +8,8 @@ Built in one morning for the Anthropic Women in AI Hackathon. **All documents ar
 
 ![The Catch](docs/screenshots/catch.png)
 
+![Intro](docs/screenshots/intro.png)
+
 ## The demo story
 
 Maya Chen works full time, manages care for her daughter Lily, 12, and helps her mother-in-law through recovery after breast cancer. Read one at a time, each of Lily's eight messages looks routine. Read together:

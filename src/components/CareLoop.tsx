@@ -489,8 +489,14 @@ function Chain({
   return (
     <div className="mt-10">
       <div className="relative">
-        <svg aria-hidden className="pointer-events-none absolute left-0 top-[22px] hidden h-6 w-full md:block" preserveAspectRatio="none" viewBox="0 0 100 10">
-          <path className="thread-path" pathLength={1} d="M2 5 C 18 -3, 30 13, 50 5 S 82 -3, 98 5" fill="none" stroke="var(--color-thread)" strokeWidth="2.2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+        <svg
+          aria-hidden
+          className="thread-grow pointer-events-none absolute top-[21px] hidden h-[3px] md:block"
+          style={{ left: 22, width: `calc(100% - ${100 / chain.length}%)` }}
+          preserveAspectRatio="none"
+          viewBox="0 0 100 2"
+        >
+          <path d="M0 1 L100 1" fill="none" stroke="var(--color-thread)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
         </svg>
         <ol ref={ref} className="relative grid gap-4 md:gap-3" style={{ gridTemplateColumns: `repeat(${chain.length}, minmax(0, 1fr))` }}>
           {chain.map((n, i) => {
