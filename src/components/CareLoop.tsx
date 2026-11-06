@@ -21,7 +21,7 @@ const LOOP_COLUMNS: { key: string; title: string; hint: string }[] = [
   { key: "needs_maya", title: "Needs you", hint: "Only you can move these" },
   { key: "waiting_on_others", title: "Waiting on someone else", hint: "Worth a nudge if stalled" },
   { key: "needs_confirmation", title: "To confirm", hint: "Not settled by the paperwork" },
-  { key: "resolved", title: "Resolved", hint: "Closed by newer evidence" },
+  { key: "resolved", title: "Resolved", hint: "Done, or settled by the documents" },
 ];
 
 export default function CareLoop() {
@@ -434,7 +434,7 @@ function Results({
           <ol className="mt-4 space-y-4">
             {[...a.next_actions].sort((x, y) => x.rank - y.rank).map((n, i) => (
               <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-2">
-                <span className="text-3xl font-bold leading-none text-thread tabular-nums">{i + 1}</span>
+                <span className="text-3xl font-bold leading-none text-ok tabular-nums">{i + 1}</span>
                 <div>
                   <p className="text-lg font-semibold leading-snug">{n.action}</p>
                   <p className="mt-1 text-muted">{n.why}</p>
