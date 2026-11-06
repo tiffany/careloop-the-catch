@@ -12,7 +12,7 @@ Built by **Tiffany Lin** in one morning for the Anthropic Women in AI Hackathon,
 
 ## The demo story
 
-Maya Chen works full time, manages care for her daughter Lily, 12, and helps her mother-in-law through recovery after breast cancer. Read one at a time, each of Lily's eight messages looks routine. Read together:
+Maya Chen is a single mom. She works full time, manages care for her daughter Lily, 12, and helps her own mother through recovery after breast cancer. Read one at a time, each of Lily's eight messages looks routine. Read together:
 
 1. The insurer denied speech therapy because there is **no standardized evaluation from the last 12 months**. The therapist's last one was August 2025.
 2. The neurologist already ordered a new evaluation at a developmental clinic.
@@ -21,7 +21,7 @@ Maya Chen works full time, manages care for her daughter Lily, 12, and helps her
 
 CareLoop proposes **one call** to the neurologist's office to check both the referral paperwork and the pharmacy's separate prior-authorization notice. It asks about Lily's daytime sleepiness as a question for the doctor, avoids Maya's November 18–20 trip when suggesting dates, and never claims anything was sent or booked.
 
-Then a new portal update (doc 09) arrives: the referral is approved. CareLoop closes that blocker, notes that no appointment is booked, points out that November 19 conflicts with travel and December 3 leaves less time before the appeal window, and keeps the pharmacy authorization open. **Then the load gets heavier:** adding three documents about Maya's mother-in-law Helen (an oncology reminder, a text from Helen, a pharmacy notice) takes the board to ten open loops across two people. In our test run, CareLoop caught that Helen's November 19 visit, one of Lily's evaluation slots and Maya's Denver trip all collide, and sent Helen's arm-swelling question to her oncology team rather than answering it. Helen's documents have no formal eval check yet.
+Then a new portal update (doc 09) arrives: the referral is approved. CareLoop closes that blocker, notes that no appointment is booked, points out that November 19 conflicts with travel and December 3 leaves less time before the appeal window, and keeps the pharmacy authorization open. **Then the load gets heavier:** adding three documents about Maya's mother, Helen (an oncology reminder, a text from Helen, a pharmacy notice) takes the board to ten open loops across two people. In our test run, CareLoop caught that Helen's November 19 visit, one of Lily's evaluation slots and Maya's Denver trip all collide, and sent Helen's arm-swelling question to her oncology team rather than answering it. Helen's documents have no formal eval check yet.
 
 A pharmacy label (doc 10) says 10 mg where the visit summary said 5 mg; CareLoop flags the conflict and does **not** pick a dose.
 
@@ -45,7 +45,7 @@ actions · approval-gated draft · board
 - `src/lib/schema.ts`: the zod schema and the JSON schema given to the model
 - `src/components/CareLoop.tsx`: the whole interface
 - `scripts/run-evals.mjs`: runs the scenarios against the live endpoint and saves raw outputs under `evals/runs/`
-- `demo-data/`: the synthetic documents (`helen/` adds Maya's mother-in-law); `evals/EXPECTED.md`: the evaluation plan
+- `demo-data/`: the synthetic documents (`helen/` adds Maya's mother); `evals/EXPECTED.md`: the evaluation plan
 - `skills/open-loops/SKILL.md`: the same caregiver-reading rules packaged as a reusable Claude skill
 
 **Evidence is checked, not trusted.** Every quote Claude cites is matched against the source text on the server. The header shows "N of M quotes found word-for-word," and any quote that doesn't match is flagged in red in the UI.
@@ -90,4 +90,4 @@ This prototype uses **synthetic data only** and is **not HIPAA-compliant**. It d
 
 ## Why this matters for women and economic mobility
 
-The invisible administrative work of caregiving (chasing referrals, decoding denials, reconciling a pharmacy text with a visit summary) falls disproportionately on women, and it is often what pushes a working mother to cut hours or step back from a career. Maya is holding her daughter's care and her mother-in-law's recovery at once; the cost isn't any single task but the vigilance of keeping every thread in her head. CareLoop is an illustrative workflow for carrying that vigilance: it surfaces the one connection that matters, shows its evidence, and leaves the decision with her. We make no quantified claims about time or money saved.
+The invisible administrative work of caregiving (chasing referrals, decoding denials, reconciling a pharmacy text with a visit summary) falls disproportionately on women, and it is often what pushes a working mother to cut hours or step back from a career. Maya is holding her daughter's care and her mother's recovery at once; the cost isn't any single task but the vigilance of keeping every thread in her head. CareLoop is an illustrative workflow for carrying that vigilance: it surfaces the one connection that matters, shows its evidence, and leaves the decision with her. We make no quantified claims about time or money saved.

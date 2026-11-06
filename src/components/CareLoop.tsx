@@ -151,10 +151,11 @@ export default function CareLoop() {
           <aside className="lg:sticky lg:top-6 lg:self-start">
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-semibold">
-                {scenario === "calm" ? "A quiet week (control test)" : scenario === "main" ? "Maya's week: Lily's care" : "This week"}
+                {scenario === "calm" ? "A quiet week (control test)" : scenario === "main" ? "Maya's week" : "This week"}
               </h2>
               <span className="text-sm text-muted">{docs.length} documents</span>
             </div>
+            {scenario !== "custom" && <PeopleLegend showHelen={docs.some((d) => docPerson(d) === "helen")} />}
             <ol className="mt-3 space-y-2">
               {docs.map((d) => (
                 <li key={d.id}>
@@ -167,7 +168,10 @@ export default function CareLoop() {
                     {citedDocs.has(d.id) && <span aria-hidden className="absolute -left-[3px] top-0 h-full w-[5px] bg-thread" />}
                     <span className="flex items-start gap-3">
                       <span className="mt-[2px] w-6 shrink-0 text-sm tabular-nums text-muted">{d.id}</span>
-                      <span className="text-[0.92rem] leading-snug">{d.title}</span>
+                      <span className="text-[0.92rem] leading-snug">
+                        {d.title}
+                        <span className="mt-1 block"><PersonTag p={docPerson(d)} /></span>
+                      </span>
                     </span>
                     {newestDocIds.has(d.id) && <span className="ml-9 mt-1 inline-block rounded-full bg-ink px-2 text-xs text-sheet">New</span>}
                   </button>
@@ -227,7 +231,7 @@ export default function CareLoop() {
                       className="w-full rounded-sm border border-dashed border-ink/40 bg-transparent px-4 py-3 text-left text-sm hover:border-ink hover:bg-sheet disabled:border-solid disabled:border-line disabled:opacity-60"
                     >
                       <span className="font-medium">{added ? "Added" : "Add"} Helen&apos;s care ({helen.length} documents)</span>
-                      <span className="block text-muted">Maya&apos;s mother-in-law: oncology reminder, a text from Helen, a pharmacy notice</span>
+                      <span className="block text-muted">Maya&apos;s mother: oncology reminder, a text from Helen, a pharmacy notice</span>
                     </button>
                   );
                 })()}
@@ -281,6 +285,63 @@ export default function CareLoop() {
   );
 }
 
+const PEOPLE = {
+  lily: { name: "Lily", relation: "Maya's daughter, 12", dot: "bg-[#3b6ea8]", chip: "bg-[#3b6ea8]/12 text-[#2c5687]" },
+  helen: { name: "Helen", relation: "Maya's mother", dot: "bg-[#8a4f7d]", chip: "bg-[#8a4f7d]/12 text-[#6f3c64]" },
+  maya: { name: "Maya", relation: "the caregiver", dot: "bg-ok", chip: "bg-ok/12 text-ok" },
+} as const;
+type PersonKey = keyof typeof PEOPLE;
+
+function docPerson(d: Doc): PersonKey | null {
+  if (d.id.startsWith("H") || /\bHelen\b/.test(d.text)) return "helen";
+  if (["07", "08", "D"].includes(d.id)) return "maya";
+  if (/\bLily\b/.test(d.text) || /^(0|1|[ABC]$)/.test(d.id)) return "lily";
+  return null;
+}
+
+function textPerson(t: string): PersonKey | null {
+  const helen = /\bHelen\b/.test(t);
+  const lily = /\bLily\b/.test(t);
+  if (helen && !lily) return "helen";
+  if (lily && !helen) return "lily";
+  return null;
+}
+
+function loopPerson(text: string, ev: { doc_id: string }[]): PersonKey | null {
+  const byText = textPerson(text);
+  if (byText) return byText;
+  const ids = ev.map((e) => e.doc_id);
+  if (ids.length && ids.every((i) => i.startsWith("H"))) return "helen";
+  if (ids.some((i) => /^(0[1-69]|10|[ABC])$/.test(i)) && !ids.some((i) => i.startsWith("H"))) return "lily";
+  return null;
+}
+
+function PersonTag({ p }: { p: PersonKey | null }) {
+  if (!p) return null;
+  const x = PEOPLE[p];
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${x.chip}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${x.dot}`} />
+      {x.name}
+    </span>
+  );
+}
+
+function PeopleLegend({ showHelen }: { showHelen: boolean }) {
+  const keys: PersonKey[] = showHelen ? ["lily", "helen", "maya"] : ["lily", "maya"];
+  return (
+    <ul className="mt-2 space-y-1 text-sm">
+      {keys.map((k) => (
+        <li key={k} className="flex items-center gap-2">
+          <span className={`h-2.5 w-2.5 rounded-full ${PEOPLE[k].dot}`} />
+          <span className="font-semibold">{PEOPLE[k].name}</span>
+          <span className="text-muted">{PEOPLE[k].relation}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Header({ meta, verified, total }: { meta?: Meta; verified: number; total: number }) {
   return (
     <header className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-5">
@@ -321,8 +382,8 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
         Eight messages. One thread nobody is holding.
       </h1>
       <p className="mt-6 max-w-[58ch] text-lg">
-        Maya Chen works full time, manages care for her daughter Lily, 12, and helps her mother-in-law
-        through recovery after breast cancer. This is one week of Lily&apos;s paperwork.
+        Maya Chen is a single mom. She works full time, manages care for her daughter Lily, 12, and helps
+        her own mother through recovery after breast cancer. This is one week of Lily&apos;s paperwork.
       </p>
       <p className="mt-4 max-w-[58ch] text-lg text-muted">
         A denial letter, a portal screen, a pharmacy text, a school email. Each looks routine on its own.
@@ -431,7 +492,7 @@ function Results({
                 <span className={`w-24 shrink-0 text-sm font-semibold ${c.kind === "resolved" ? "text-ok" : c.kind === "still_open" ? "text-thread-deep" : "text-ink"}`}>
                   {{ resolved: "Closed", new: "New", updated: "Changed", still_open: "Still open" }[c.kind]}
                 </span>
-                <span className="min-w-0 flex-1">{c.change}</span>
+                <span className="min-w-0 flex-1">{c.change.replace(/^(new|closed|resolved|changed|updated|still open)\s*:\s*/i, "")}</span>
                 <EvChips ev={c.evidence} onOpen={openEvidence} title={c.change} />
               </li>
             ))}
@@ -657,7 +718,8 @@ function Board({ a, prev, openEvidence }: { a: Analysis; prev: Analysis | null; 
                   const changed = was && was !== l.status;
                   return (
                     <li key={l.id} className={`rounded-sm border bg-sheet p-3 ${col.key === "resolved" ? "border-ok/40" : "border-line"}`}>
-                      <p className={`font-medium leading-snug ${col.key === "resolved" ? "text-ok" : ""}`}>{l.title}</p>
+                      <PersonTag p={loopPerson(`${l.title} ${l.note} ${l.owner}`, l.evidence)} />
+                      <p className={`mt-1 font-medium leading-snug ${col.key === "resolved" ? "text-ok" : ""}`}>{l.title}</p>
                       <p className="mt-1 text-sm text-muted">{l.note}</p>
                       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <span>{l.owner}</span>
