@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { runAnalysis } from "@/lib/analyze";
 import { Analysis } from "@/lib/schema";
 
-export const runtime = "nodejs";
-export const maxDuration = 120;
 
 type Body = { docs: { id: string; title?: string; text: string }[]; previous?: unknown };
 
