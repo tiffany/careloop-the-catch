@@ -27,7 +27,23 @@ Safety rules:
 
 Updates: if a PREVIOUS ANALYSIS is supplied, the newest document(s) may change the picture. Re-derive everything from all documents, mark items that are now resolved as resolved (keep them on the board), keep items that remain open, and fill changes_since_last. A referral being approved does not mean an appointment is booked.
 
-Write for a busy parent: plain, warm, specific, short. Return your answer only via the record_analysis tool.`;
+Write for a busy parent: plain, warm, specific, short. Return ONLY one JSON object that conforms to the JSON Schema given in <output_schema>. No markdown fences, no commentary.`;
+
+// Structured outputs require closed objects; add additionalProperties:false everywhere.
+function strictSchema(schema: unknown): Record<string, unknown> {
+  const walk = (n: unknown): unknown => {
+    if (Array.isArray(n)) return n.map(walk);
+    if (n && typeof n === "object") {
+      const o: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(n)) o[k] = walk(v);
+      const t = o.type;
+      if (t === "object" || (Array.isArray(t) && t.includes("object"))) o.additionalProperties = false;
+      return o;
+    }
+    return n;
+  };
+  return walk(schema) as Record<string, unknown>;
+}
 
 export type QuoteCheck = { doc_id: string; quote: string; verified: boolean };
 
@@ -80,34 +96,40 @@ export async function runAnalysis(docs: Doc[], previous?: Analysis | null, today
     : "";
 
   const started = Date.now();
-  const resp = await client.messages.create({
+  const baseParams = {
     model: MODEL,
-    max_tokens: 8000,
+    max_tokens: 16000,
     system: SYSTEM,
-    tools: [
-      {
-        name: "record_analysis",
-        description: "Record the structured CareLoop analysis.",
-        input_schema: analysisJsonSchema as unknown as Anthropic.Tool.InputSchema,
-      },
-    ],
-    tool_choice: { type: "tool", name: "record_analysis" },
+    output_config: { effort: "medium" as const },
     messages: [
       {
         role: "user",
-        content: `Today is ${asOf}. The caregiver is Maya Chen unless the documents say otherwise.\n\n<documents>\n${docBlock}\n</documents>${prevBlock}\n\nAnalyze these documents.`,
+        content: `Today is ${asOf}. The caregiver is Maya Chen unless the documents say otherwise.\n\n<documents>\n${docBlock}\n</documents>${prevBlock}\n\n<output_schema>\n${JSON.stringify(strictSchema(analysisJsonSchema))}\n</output_schema>\n\nAnalyze these documents. Respond with the JSON object only.`,
       },
-    ],
-  });
-
-  const tool = resp.content.find((b) => b.type === "tool_use");
-  if (!tool || tool.type !== "tool_use") throw new Error("Claude did not return structured output.");
-  const parsed = Analysis.safeParse(tool.input);
-  if (!parsed.success) {
-    const err = new Error("Claude's output failed schema validation: " + parsed.error.message.slice(0, 500));
-    throw err;
+    ] as Anthropic.MessageParam[],
+  };
+  let resp!: Anthropic.Message;
+  let analysis!: Analysis;
+  let lastError = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const messages: Anthropic.MessageParam[] = [...baseParams.messages];
+    if (attempt > 0) {
+      messages.push({ role: "assistant", content: "(previous answer was invalid)" });
+      messages.push({ role: "user", content: `Your previous answer was rejected: ${lastError}. Return the corrected JSON object only.` });
+    }
+    resp = await client.messages.create({ ...baseParams, messages });
+    if (resp.stop_reason === "max_tokens") { lastError = "output was cut off"; continue; }
+    const text = resp.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    const jsonText = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+    let raw: unknown;
+    try { raw = JSON.parse(jsonText); } catch { lastError = "not valid JSON"; continue; }
+    const parsed = Analysis.safeParse(raw);
+    if (!parsed.success) { lastError = "schema validation failed: " + parsed.error.message.slice(0, 800); continue; }
+    analysis = parsed.data;
+    lastError = "";
+    break;
   }
-  const analysis = parsed.data;
+  if (lastError) throw new Error("Claude's output could not be validated: " + lastError);
   const quoteChecks = verifyQuotes(analysis, docs);
   return {
     analysis,
