@@ -502,7 +502,7 @@ function Results({
 
       {a.safety_flags.length > 0 && (
         <section className="rounded-md border-2 border-risk bg-sheet p-6">
-          <h2 className="text-2xl font-semibold text-risk">Check before the next dose</h2>
+          <h2 className="text-2xl font-semibold text-risk">Check with a clinician or pharmacist</h2>
           {a.safety_flags.map((f, i) => (
             <div key={i} className="mt-4">
               <p className="font-semibold">{f.title} <EvChips ev={f.evidence} onOpen={openEvidence} title={f.title} /></p>

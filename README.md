@@ -27,6 +27,8 @@ A pharmacy label (doc 10) says 10 mg where the visit summary said 5 mg; CareLoop
 
 ![After document 09 arrives](docs/screenshots/update-09.png)
 
+![Adding Helen's care: two people, color-coded](docs/screenshots/helen.png)
+
 ## How it works
 
 ```
