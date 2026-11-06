@@ -56,7 +56,8 @@ export default function CareLoop() {
   function addPasted() {
     const text = paste.trim();
     if (!text) return;
-    const n = docs.length + 1;
+    let n = docs.length + 1;
+    while (docs.some((d) => d.id === `P${n}`)) n++;
     const id = `P${n}`;
     setDocs((prev) => [...prev, { id, title: text.split("\n")[0].slice(0, 80), text }]);
     setPaste("");
@@ -160,6 +161,16 @@ export default function CareLoop() {
                     </span>
                     {newestDocIds.has(d.id) && <span className="ml-9 mt-1 inline-block rounded-full bg-ink px-2 text-xs text-sheet">New</span>}
                   </button>
+                  {d.id.startsWith("P") && (
+                    <button
+                      onClick={() => setDocs((prev) => prev.filter((x) => x.id !== d.id))}
+                      disabled={loading}
+                      className="ml-9 mt-1 text-xs text-muted underline hover:text-risk"
+                      aria-label={`Remove pasted document ${d.id}`}
+                    >
+                      Remove
+                    </button>
+                  )}
                 </li>
               ))}
             </ol>
@@ -200,7 +211,7 @@ export default function CareLoop() {
                 </div>
               </div>
             )}
-            {result && docs.some((d) => !result.meta.docIds.includes(d.id)) && (
+            {result && (docs.some((d) => !result.meta.docIds.includes(d.id)) || result.meta.docIds.some((id) => !docs.some((d) => d.id === id))) && (
               <button
                 disabled={loading}
                 onClick={() => analyze(docs, result.analysis)}
