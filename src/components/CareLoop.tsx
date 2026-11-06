@@ -44,15 +44,15 @@ export default function CareLoop() {
     fetch("/api/docs?set=helen").then((r) => r.json()).then((d) => setHelen(d.docs));
   }, []);
 
-  async function loadSet(set: "main" | "calm") {
-    const r = await fetch(`/api/docs?set=${set}`);
-    const d = await r.json();
-    setDocs(d.docs);
+  async function loadSet(set: "main" | "calm" | "full") {
+    const get = async (x: string) => (await (await fetch(`/api/docs?set=${x}`)).json()).docs as Doc[];
+    const loaded = set === "full" ? [...(await get("main")), ...(await get("helen"))] : await get(set);
+    setDocs(loaded);
     setResult(null);
     setHistory([]);
     setError(null);
     setApproved(false);
-    setScenario(set);
+    setScenario(set === "full" ? "main" : set);
   }
 
   function addPasted() {
@@ -375,7 +375,7 @@ function Logo() {
   );
 }
 
-function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPaste: () => void }) {
+function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm" | "full") => void; onPaste: () => void }) {
   return (
     <section className="mx-auto max-w-[1100px] px-6 pb-16 pt-10 sm:pt-20">
       <h1 className="max-w-[17ch] text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
@@ -397,6 +397,10 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
         >
           Load Maya&apos;s week
           <span className="block text-sm font-normal text-sheet/75">Lily&apos;s care, 8 documents</span>
+        </button>
+        <button onClick={() => onLoad("full")} className="rounded-full border-2 border-[#8a4f7d] px-6 py-3 text-left text-lg">
+          Load Lily + Mom
+          <span className="block text-sm text-muted">Lily&apos;s care and Helen&apos;s, 11 documents</span>
         </button>
         <button onClick={() => onLoad("calm")} className="rounded-full border border-ink px-6 py-3 text-left text-lg">
           Try a quiet week
