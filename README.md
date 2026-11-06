@@ -6,6 +6,8 @@ CareLoop reads a week of a family caregiver's paperwork together (an insurance d
 
 Built by **Tiffany Lin** in one morning for the Anthropic Women in AI Hackathon, with Claude Code. **All documents are fictional.**
 
+**▶ Demo video (2 min):** https://youtu.be/SRCJR7jy9fU *(narration is a synthetic voice)*
+
 ![The Catch](docs/screenshots/catch.png)
 
 ![Intro](docs/screenshots/intro.png)
