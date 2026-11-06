@@ -4,7 +4,7 @@
 
 CareLoop reads a week of a family caregiver's paperwork together (an insurance denial, a visit summary, a portal screen, a school email, a pharmacy text, a calendar, a voice note) and finds the hidden dependency between them. It shows the exact words that prove it, drafts one next step for the caregiver to approve, and revises its findings when new evidence arrives.
 
-Built in one morning for the Anthropic Women in AI Hackathon. **All documents are fictional.**
+Built by **Tiffany Lin** in one morning for the Anthropic Women in AI Hackathon, with Claude Code. **All documents are fictional.**
 
 ![The Catch](docs/screenshots/catch.png)
 

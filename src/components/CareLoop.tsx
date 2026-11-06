@@ -326,6 +326,7 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
         All documents here are fictional. CareLoop drafts; you decide. It never sends messages or books
         appointments, and it is not medical, legal or insurance advice.
       </p>
+      <p className="mt-3 text-sm text-muted">Built by Tiffany Lin for the Anthropic Women in AI Hackathon.</p>
     </section>
   );
 }
