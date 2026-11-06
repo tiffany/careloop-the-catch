@@ -23,6 +23,8 @@ CareLoop proposes **one call** to the neurologist's office to check both the ref
 
 Then a new portal update (doc 09) arrives: the referral is approved. CareLoop closes that blocker, notes that no appointment is booked, points out that November 19 conflicts with travel and December 3 leaves less time before the appeal window, and keeps the pharmacy authorization open. A pharmacy label (doc 10) says 10 mg where the visit summary said 5 mg; CareLoop flags the conflict and does **not** pick a dose.
 
+![After document 09 arrives](docs/screenshots/update-09.png)
+
 ## How it works
 
 ```
