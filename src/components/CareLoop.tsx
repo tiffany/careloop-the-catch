@@ -94,14 +94,14 @@ export default function CareLoop() {
     if (!fresh.length) return;
     const next = [...docs, ...fresh];
     setDocs(next);
-    await analyze(next, result?.analysis ?? null);
+    if (result) await analyze(next, result.analysis);
   }
 
   async function addUpdate(u: Doc) {
     if (docs.some((d) => d.id === u.id)) return;
     const next = [...docs, u];
     setDocs(next);
-    await analyze(next, result?.analysis ?? null);
+    if (result) await analyze(next, result.analysis);
   }
 
   const a = result?.analysis;
@@ -203,10 +203,10 @@ export default function CareLoop() {
               </button>
             )}
 
-            {result && scenario === "main" && (
+            {scenario === "main" && (
               <div className="mt-8 border-t border-line pt-5">
                 <h3 className="font-semibold">Something new arrived</h3>
-                <p className="text-sm text-muted">Add it and CareLoop re-reads the whole week.</p>
+                <p className="text-sm text-muted">{result ? "Add it and CareLoop re-reads the whole week." : "Add these now, or after the first read to see what changes."}</p>
                 <div className="mt-3 space-y-2">
                   {updates.map((u) => {
                     const added = docs.some((d) => d.id === u.id);
