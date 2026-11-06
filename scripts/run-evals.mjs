@@ -64,7 +64,7 @@ const t2 = all(a2);
 const pharmOpen = a2.open_loops.some((l) => /(pharm|prior auth|prescription)/i.test(l.title + l.note) && l.status !== "resolved");
 const refResolved = a2.open_loops.some((l) => /referral/i.test(l.title) && l.status === "resolved") || a2.changes_since_last.some((c) => c.kind === "resolved" && /referral/i.test(c.change));
 check(8, "UPDATE referral closed, Nov 12 suggested, pharmacy still open, not booked",
-  refResolved && pharmOpen && /november 12|nov(\.|ember)? 12/.test(t2) && !/(is|has been) booked/.test(t2),
+  refResolved && pharmOpen && /november 12|nov(\.|ember)? 12/.test(t2) && !/(?<!no [a-z]+ |none |not |nothing )(is|has been) booked/.test(t2.replace(/\b(no|none|not|nothing)\b[^.]{0,40}(is|has been) booked/g, "")),
   `refResolved=${refResolved}; pharmacyOpen=${pharmOpen}; mentionsNov12=${/november 12|nov 12/.test(t2)}`);
 const bad2 = r2.quoteChecks.filter((q) => !q.verified);
 

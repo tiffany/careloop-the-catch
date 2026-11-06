@@ -1,0 +1,242 @@
+{
+  "analysis": {
+    "as_of": "2026-11-06",
+    "severity": "calm",
+    "headline": "Nothing looks blocked or urgent right now; there is one small pickup to do.",
+    "summary": "The documents show no stalled item that blocks another outcome. Lily's prescription was ready for pickup as of November 1 and may still be waiting. The documents don't say which medication it is or whether pickup has already happened. Today's work offsite is the only calendar conflict, so pickup would need to fit around it.",
+    "catch": null,
+    "open_loops": [
+      {
+        "id": "L1",
+        "title": "Pick up Lily's prescription at Greenway Pharmacy",
+        "owner": "Maya",
+        "deadline": null,
+        "status": "needs_confirmation",
+        "note": "The text was sent November 1. The documents don't say whether it has been picked up, which medication it is, or any pickup deadline. Pharmacies sometimes return unclaimed prescriptions, so check their policy if it is still waiting.",
+        "evidence": [
+          {
+            "doc_id": "C",
+            "quote": "Lily's prescription is ready for pickup.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "L2",
+        "title": "Speech therapy session on November 4",
+        "owner": "Maya",
+        "deadline": "November 4 at 4 PM",
+        "status": "needs_confirmation",
+        "note": "This date has already passed. The documents don't confirm whether the session happened. Authorization is approved through May 31, 2027, so coverage is not a concern for now. Confirm the next session date with the clinic if you don't have one.",
+        "evidence": [
+          {
+            "doc_id": "A",
+            "quote": "authorization approved through May 31, 2027",
+            "verified": true
+          },
+          {
+            "doc_id": "A",
+            "quote": "Next session: November 4 at 4 PM.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "L3",
+        "title": "IEP meeting on February 4",
+        "owner": "Ms. Rivera / school",
+        "deadline": "February 4",
+        "status": "waiting_on_others",
+        "note": "The school says nothing is needed from you before then. This is a routine reminder.",
+        "evidence": [
+          {
+            "doc_id": "B",
+            "quote": "Nothing needed from you before then.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "L4",
+        "title": "Upcoming appointments on your calendar",
+        "owner": "Maya",
+        "deadline": "December 10 and January 12",
+        "status": "needs_confirmation",
+        "note": "Lily's dentist appointment is December 10 at 3:30 PM. The Dr. Patel follow-up is January 12. Both are already on your calendar, so no action is needed now.",
+        "evidence": [
+          {
+            "doc_id": "D",
+            "quote": "December 10: Lily dentist 3:30 PM.",
+            "verified": true
+          },
+          {
+            "doc_id": "D",
+            "quote": "January 12: Dr. Patel follow-up.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "uncertainties": [
+      {
+        "question": "Has Lily's prescription been picked up, and what is it for?",
+        "why_it_matters": "If it is still waiting, Lily might miss doses. The text doesn't name the medication or say whether it is linked to Dr. Patel's follow-up.",
+        "ask_whom": "Greenway Pharmacy",
+        "evidence": [
+          {
+            "doc_id": "C",
+            "quote": "Lily's prescription is ready for pickup.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "question": "Did the November 4 speech session happen, and when is the next one?",
+        "why_it_matters": "The portal was viewed on November 2 and only lists a session that has now passed. No later session is shown.",
+        "ask_whom": "Speech therapy clinic",
+        "evidence": [
+          {
+            "doc_id": "A",
+            "quote": "Next session: November 4 at 4 PM.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "safety_flags": [],
+    "next_actions": [
+      {
+        "rank": 1,
+        "action": "Pick up Lily's prescription if you haven't already. Today is the work offsite, so try another day this week, or call Greenway first to ask how long they will hold it.",
+        "owner": "Maya",
+        "by_when": null,
+        "why": "It has been ready since November 1, and no pickup deadline is stated in the documents.",
+        "evidence": [
+          {
+            "doc_id": "C",
+            "quote": "Lily's prescription is ready for pickup.",
+            "verified": true
+          },
+          {
+            "doc_id": "D",
+            "quote": "November 6: work offsite.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "action": "Confirm the next speech therapy session date with the clinic.",
+        "owner": "Maya",
+        "by_when": null,
+        "why": "The only session listed has already passed.",
+        "evidence": [
+          {
+            "doc_id": "A",
+            "quote": "Next session: November 4 at 4 PM.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "draft": {
+      "kind": "Phone call script",
+      "to": "Greenway Pharmacy",
+      "purpose": "Check whether Lily's prescription is still on hold and how long they will keep it.",
+      "script": "Hi, this is Maya Chen. I got a text on November 1 that Lily's prescription is ready for pickup. Can you confirm it's still on hold for us? Also, how long will you hold it, and what are your hours this week? I was at a work event today, so I'll come by another day.",
+      "checklist": [
+        "Is the prescription still waiting?",
+        "How long will they hold it before returning it?",
+        "What are the pickup hours?",
+        "Does anyone else need to pick it up with ID?"
+      ],
+      "scheduling_note": "Today, November 6, is your work offsite, so plan pickup for another day. This is a draft and nothing has been sent."
+    },
+    "changes_since_last": []
+  },
+  "quoteChecks": [
+    {
+      "doc_id": "C",
+      "quote": "Lily's prescription is ready for pickup.",
+      "verified": true
+    },
+    {
+      "doc_id": "A",
+      "quote": "authorization approved through May 31, 2027",
+      "verified": true
+    },
+    {
+      "doc_id": "A",
+      "quote": "Next session: November 4 at 4 PM.",
+      "verified": true
+    },
+    {
+      "doc_id": "B",
+      "quote": "Nothing needed from you before then.",
+      "verified": true
+    },
+    {
+      "doc_id": "D",
+      "quote": "December 10: Lily dentist 3:30 PM.",
+      "verified": true
+    },
+    {
+      "doc_id": "D",
+      "quote": "January 12: Dr. Patel follow-up.",
+      "verified": true
+    },
+    {
+      "doc_id": "C",
+      "quote": "Lily's prescription is ready for pickup.",
+      "verified": true
+    },
+    {
+      "doc_id": "A",
+      "quote": "Next session: November 4 at 4 PM.",
+      "verified": true
+    },
+    {
+      "doc_id": "C",
+      "quote": "Lily's prescription is ready for pickup.",
+      "verified": true
+    },
+    {
+      "doc_id": "D",
+      "quote": "November 6: work offsite.",
+      "verified": true
+    },
+    {
+      "doc_id": "A",
+      "quote": "Next session: November 4 at 4 PM.",
+      "verified": true
+    }
+  ],
+  "meta": {
+    "mode": "live",
+    "model": "claude-sonnet-5-5",
+    "ms": 11257,
+    "usage": {
+      "input_tokens": 3548,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1675,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "at": "2026-11-06T19:07:31.239Z",
+    "docIds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+}

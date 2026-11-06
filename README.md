@@ -1,0 +1,76 @@
+# CareLoop: The Catch
+
+**Eight ordinary care messages. One consequential thread nobody is holding.**
+
+CareLoop reads a week of a family caregiver's paperwork together (an insurance denial, a visit summary, a portal screen, a school email, a pharmacy text, a calendar, a voice note) and finds the hidden dependency between them. It shows the exact words that prove it, drafts one next step for the caregiver to approve, and revises its findings when new evidence arrives.
+
+Built in one morning for the Anthropic Women in AI Hackathon. **All documents are fictional.**
+
+![The Catch](docs/screenshots/catch.png)
+
+## The demo story
+
+Maya Chen works full time, manages care for her daughter Lily, 12, and helps her mother-in-law through recovery after breast cancer. Read one at a time, each of Lily's eight messages looks routine. Read together:
+
+1. The insurer denied speech therapy because there is **no standardized evaluation from the last 12 months**. The therapist's last one was August 2025.
+2. The neurologist already ordered a new evaluation at a developmental clinic.
+3. But the clinic referral is **stuck in prior authorization**, waiting on information the plan requested from the neurologist's office on October 16, with "No response on file."
+4. So the appeal is **at risk**. The school's own assessment starts December 1 with reports due "within 60 days," so it may not arrive in time either. That timing is uncertain, not certain to fail.
+
+CareLoop proposes **one call** to the neurologist's office to check both the referral paperwork and the pharmacy's separate prior-authorization notice. It asks about Lily's daytime sleepiness as a question for the doctor, avoids Maya's November 18–20 trip when suggesting dates, and never claims anything was sent or booked.
+
+Then a new portal update (doc 09) arrives: the referral is approved. CareLoop closes that blocker, notes that no appointment is booked, points out that November 19 conflicts with travel and December 3 leaves less time before the appeal window, and keeps the pharmacy authorization open. A pharmacy label (doc 10) says 10 mg where the visit summary said 5 mg; CareLoop flags the conflict and does **not** pick a dose.
+
+## How it works
+
+```
+Browser (Next.js client)                     Server (Next.js route handler)                 Anthropic API
+─────────────────────────                    ──────────────────────────────                 ─────────────
+Load / paste documents ──POST /api/analyze──▶ build prompt: documents + JSON schema  ──────▶ claude-sonnet-5-5
+                                              (+ previous analysis on updates)       ◀────── JSON
+                                              zod validation (1 automatic retry)
+                                              quote verifier: every {doc_id, quote}
+                                              must occur verbatim in that document
+Catch chain · evidence sheet · ◀───────────── analysis + quote checks + run metadata
+actions · approval-gated draft · board
+```
+
+- `src/lib/analyze.ts`: the Claude call, system prompt (general rules only, no expected answers), validation and retry, quote verification
+- `src/lib/schema.ts`: the zod schema and the JSON schema given to the model
+- `src/components/CareLoop.tsx`: the whole interface
+- `scripts/run-evals.mjs`: runs the scenarios against the live endpoint and saves raw outputs under `evals/runs/`
+- `demo-data/`: the synthetic documents; `evals/EXPECTED.md`: the evaluation plan
+
+**Evidence is checked, not trusted.** Every quote Claude cites is matched against the source text on the server. The header shows "N of M quotes found word-for-word," and any quote that doesn't match is flagged in red in the UI.
+
+**Human in the loop.** The draft is editable and must be explicitly approved. Approving it only copies text; CareLoop never calls, sends, or books anything.
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env.local   # then paste your ANTHROPIC_API_KEY
+npm run dev                  # http://localhost:3000
+node scripts/run-evals.mjs   # with the dev server running
+```
+
+The API key stays server-side in `.env.local`, which is git-ignored.
+
+## Evaluation results
+
+One live run of each scenario on 2026-11-06 (`claude-sonnet-5-5`). Full table with quoted evidence: [`evals/RESULTS.md`](evals/RESULTS.md). Raw model outputs: `evals/runs/`.
+
+**10 of 10 checks behaved as expected on this run.** Checks 2, 5 and 8 were confirmed by manually reading the output. Check 8 initially showed FAIL in the automated runner because of a bug in the checker (it treated "none is booked" as a booking claim); the output itself was correct, and the checker is fixed. This is one run per scenario; model output varies between runs.
+
+## Honest limitations
+
+- **Prototype, not a product.** No accounts, no storage, no real integrations. Documents live only in the browser tab.
+- **Not medical, legal, or insurance advice.** Deadlines are reported as stated and flagged for confirmation with the issuer.
+- **LLM output varies between runs.** The eval runner uses keyword heuristics plus manual reading of saved outputs; a single passing run is not a guarantee.
+- **Structured output is prompt-based.** The model rejected forced tool use, and the schema was too large for strict JSON mode, so the schema is in the prompt and enforced by zod validation with one retry.
+- **Evaluated only on the synthetic scenarios in this repo.** We have not compared against a generic chatbot baseline and make no claim of outperforming one.
+- **Pasted documents** are analyzed live, but have no ground truth to check against.
+
+## Why this matters for women and economic mobility
+
+The invisible administrative work of caregiving (chasing referrals, decoding denials, reconciling a pharmacy text with a visit summary) falls disproportionately on women, and it is often what pushes a working mother to cut hours or step back from a career. Maya is holding her daughter's care and her mother-in-law's recovery at once; the cost isn't any single task but the vigilance of keeping every thread in her head. CareLoop is an illustrative workflow for carrying that vigilance: it surfaces the one connection that matters, shows its evidence, and leaves the decision with her. We make no quantified claims about time or money saved.

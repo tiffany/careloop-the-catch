@@ -1,0 +1,492 @@
+{
+  "analysis": {
+    "as_of": "2026-11-06",
+    "severity": "attention",
+    "headline": "The clinic referral was approved Nov 5, but no evaluation is booked yet, and the appeal and school both need that evaluation.",
+    "summary": "The referral is approved, so the stuck authorization from last time is cleared. The clinic is meant to contact you to schedule, and no appointment is booked in any document. The appeal window (60 days from Oct 20, about Dec 19, confirm with Bayline) and the Dec 1 school assessment both depend on when the evaluation happens and when its report is ready, and that timing is unknown. Maya is in Denver Nov 18-20, which affects the Nov 19 slot.",
+    "catch": {
+      "title": "Approved referral still needs a booked slot, and the appeal clock is running",
+      "risk_statement": "The appeal may be at risk if the evaluation is not scheduled soon, because the report timing is unknown and the appeal must include the evaluation. Lily's private therapy stays paused in the meantime.",
+      "chain": [
+        {
+          "id": "n1",
+          "label": "Therapy paused",
+          "detail": "Jen paused Lily's sessions until the denial is resolved.",
+          "status": "at_risk",
+          "evidence": [
+            {
+              "doc_id": "06",
+              "quote": "I've paused Lily's sessions until it's sorted.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "Appeal needs evaluation",
+          "detail": "The notice says to include the missing evaluation. The window is 60 days from Oct 20 (about Dec 19). Confirm the date with Bayline.",
+          "status": "at_risk",
+          "evidence": [
+            {
+              "doc_id": "01",
+              "quote": "You may appeal within 60 days of the date of this notice.",
+              "verified": true
+            },
+            {
+              "doc_id": "01",
+              "quote": "Include the missing evaluation with your appeal.",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "Evaluation not yet booked",
+          "detail": "Dr. Patel's plan says the clinic evaluation can serve as the evaluation insurance requested. Slots exist, but none is booked and the report turnaround is unknown.",
+          "status": "unknown",
+          "evidence": [
+            {
+              "doc_id": "09",
+              "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+              "verified": true
+            },
+            {
+              "doc_id": "02",
+              "quote": "this can serve as the evaluation insurance requested",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "label": "Referral approved",
+          "detail": "Approval is not a booking. The clinic is to contact the family.",
+          "status": "resolved",
+          "evidence": [
+            {
+              "doc_id": "09",
+              "quote": "Approved November 5.",
+              "verified": true
+            },
+            {
+              "doc_id": "09",
+              "quote": "Clinic will contact the family to schedule.",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    "open_loops": [
+      {
+        "id": "l1",
+        "title": "Appeal the speech therapy denial",
+        "owner": "Maya",
+        "deadline": "60 days from Oct 20, 2026 per notice (confirm with Bayline)",
+        "status": "needs_maya",
+        "note": "Needs the evaluation report; confirm Bayline will accept the Bayside evaluation.",
+        "evidence": [
+          {
+            "doc_id": "01",
+            "quote": "You may appeal within 60 days of the date of this notice.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "title": "Schedule Bayside evaluation",
+        "owner": "Maya / Bayside clinic",
+        "deadline": null,
+        "status": "needs_maya",
+        "note": "Referral approved. Slots Nov 12, Nov 19, Dec 3. Nov 19 conflicts with your Denver trip. Don't wait for the clinic to call if no contact comes.",
+        "evidence": [
+          {
+            "doc_id": "09",
+            "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+            "verified": true
+          },
+          {
+            "doc_id": "07",
+            "quote": "November 18–20: business trip to Denver.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "title": "Bayside referral prior authorization",
+        "owner": "Bayline / Dr. Patel's office",
+        "deadline": null,
+        "status": "resolved",
+        "note": "Approved Nov 5. This replaces the earlier stuck request.",
+        "evidence": [
+          {
+            "doc_id": "09",
+            "quote": "Approved November 5.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l4",
+        "title": "Pharmacy prior authorization for new prescription",
+        "owner": "Prescriber's office / Bayline",
+        "deadline": null,
+        "status": "needs_confirmation",
+        "note": "The text doesn't name the medication. It may be the clobazam from Oct 12, which is unconfirmed. Reply 1 to the text or call the pharmacy to check status.",
+        "evidence": [
+          {
+            "doc_id": "05",
+            "quote": "Lily's new prescription needs prior authorization from her insurance.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l5",
+        "title": "Share outside evaluations with school",
+        "owner": "Maya",
+        "deadline": "District assessment starts Dec 1; IEP meeting Feb 4",
+        "status": "needs_maya",
+        "note": "Share the Bayside report once available. The district's reports are due within 60 days.",
+        "evidence": [
+          {
+            "doc_id": "04",
+            "quote": "If you have outside evaluations, please share them so the team can consider them.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l6",
+        "title": "Ask about sleepiness at school",
+        "owner": "Maya",
+        "deadline": null,
+        "status": "needs_maya",
+        "note": "Raise with Dr. Patel's office as a question, not a conclusion.",
+        "evidence": [
+          {
+            "doc_id": "08",
+            "quote": "ask about lily being sleepy at school since the new med?",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "id": "l7",
+        "title": "Neurology follow-up",
+        "owner": "Maya",
+        "deadline": "January 12",
+        "status": "resolved",
+        "note": "On the calendar for Jan 12.",
+        "evidence": [
+          {
+            "doc_id": "07",
+            "quote": "January 12: Dr. Patel follow-up.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "uncertainties": [
+      {
+        "question": "Will Bayline accept the Bayside evaluation, and how long until the report is ready?",
+        "why_it_matters": "The appeal can't include an evaluation that doesn't exist yet.",
+        "ask_whom": "Bayside clinic and Bayline",
+        "evidence": [
+          {
+            "doc_id": "02",
+            "quote": "this can serve as the evaluation insurance requested",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "question": "Is the pharmacy's pending prior authorization for the same new medication Dr. Patel started?",
+        "why_it_matters": "If the prescription is stalled, Lily may be without it, and the sleepiness question may be related.",
+        "ask_whom": "Greenway Pharmacy and Dr. Patel's office",
+        "evidence": [
+          {
+            "doc_id": "05",
+            "quote": "We've notified the prescriber's office.",
+            "verified": true
+          },
+          {
+            "doc_id": "02",
+            "quote": "Start clobazam 5 mg nightly.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "safety_flags": [],
+    "next_actions": [
+      {
+        "rank": 1,
+        "action": "Call Bayside clinic to book the evaluation and ask when the report would be ready. Nov 12 is the earliest slot and avoids your Denver trip.",
+        "owner": "Maya",
+        "by_when": "Before Nov 12 if possible",
+        "why": "The appeal and school both depend on this evaluation, and the timing is uncertain.",
+        "evidence": [
+          {
+            "doc_id": "09",
+            "quote": "Clinic will contact the family to schedule.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "action": "Check with Greenway Pharmacy whether the prior authorization is done, and ask Dr. Patel's office about the sleepiness.",
+        "owner": "Maya",
+        "by_when": null,
+        "why": "The prescription's status is unclear.",
+        "evidence": [
+          {
+            "doc_id": "05",
+            "quote": "Reply 1 for status.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "action": "Call Bayline to confirm the appeal deadline and that the Bayside evaluation will be accepted.",
+        "owner": "Maya",
+        "by_when": null,
+        "why": "The deadline interpretation should be confirmed with the issuer.",
+        "evidence": [
+          {
+            "doc_id": "01",
+            "quote": "You may appeal within 60 days of the date of this notice.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "action": "Ask Jen Okafor for the progress letter, and tell Ms. Rivera the Bayside evaluation is coming.",
+        "owner": "Maya",
+        "by_when": null,
+        "why": "Supports the appeal and the school team.",
+        "evidence": [
+          {
+            "doc_id": "06",
+            "quote": "I'm happy to write a progress letter for the appeal.",
+            "verified": true
+          }
+        ]
+      }
+    ],
+    "draft": {
+      "kind": "Phone call script",
+      "to": "Bayside Children's Developmental Clinic",
+      "purpose": "Book Lily's evaluation and ask about report timing. This is a draft and has not been sent or booked.",
+      "script": "Hi, I'm Maya Chen, Lily Chen's mom. Her referral to your clinic was approved on November 5, and the portal says you'll contact us to schedule. I'd like to book the earliest evaluation, ideally November 12. Her evaluation includes speech-language, and we need the report for an insurance appeal and for her school. How long after the visit is the report usually ready, and can it be sent to me and to Dr. Patel?",
+      "checklist": [
+        "Appointment date and time confirmed",
+        "Evaluation includes a standardized speech-language component",
+        "Expected report turnaround",
+        "How to get the report for the appeal and for school",
+        "Backup date if Nov 12 is unavailable"
+      ],
+      "scheduling_note": "Nov 12 and Dec 3 avoid your calendar. Nov 19 falls during the Denver trip (Nov 18-20). Dec 3 may leave less time before the appeal window ends around Dec 19, depending on report turnaround."
+    },
+    "changes_since_last": [
+      {
+        "change": "Referral prior authorization was approved, so the stuck-at-Dr.-Patel's-office worry is resolved. Scheduling is now the open step.",
+        "kind": "resolved",
+        "evidence": [
+          {
+            "doc_id": "09",
+            "quote": "Approved November 5.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "change": "Three evaluation slots are offered, and none is booked.",
+        "kind": "new",
+        "evidence": [
+          {
+            "doc_id": "09",
+            "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "change": "Appeal deadline, pharmacy prior authorization and school sharing remain open.",
+        "kind": "still_open",
+        "evidence": [
+          {
+            "doc_id": "05",
+            "quote": "Lily's new prescription needs prior authorization from her insurance.",
+            "verified": true
+          }
+        ]
+      }
+    ]
+  },
+  "quoteChecks": [
+    {
+      "doc_id": "06",
+      "quote": "I've paused Lily's sessions until it's sorted.",
+      "verified": true
+    },
+    {
+      "doc_id": "01",
+      "quote": "You may appeal within 60 days of the date of this notice.",
+      "verified": true
+    },
+    {
+      "doc_id": "01",
+      "quote": "Include the missing evaluation with your appeal.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+      "verified": true
+    },
+    {
+      "doc_id": "02",
+      "quote": "this can serve as the evaluation insurance requested",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Approved November 5.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Clinic will contact the family to schedule.",
+      "verified": true
+    },
+    {
+      "doc_id": "01",
+      "quote": "You may appeal within 60 days of the date of this notice.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+      "verified": true
+    },
+    {
+      "doc_id": "07",
+      "quote": "November 18–20: business trip to Denver.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Approved November 5.",
+      "verified": true
+    },
+    {
+      "doc_id": "05",
+      "quote": "Lily's new prescription needs prior authorization from her insurance.",
+      "verified": true
+    },
+    {
+      "doc_id": "04",
+      "quote": "If you have outside evaluations, please share them so the team can consider them.",
+      "verified": true
+    },
+    {
+      "doc_id": "08",
+      "quote": "ask about lily being sleepy at school since the new med?",
+      "verified": true
+    },
+    {
+      "doc_id": "07",
+      "quote": "January 12: Dr. Patel follow-up.",
+      "verified": true
+    },
+    {
+      "doc_id": "02",
+      "quote": "this can serve as the evaluation insurance requested",
+      "verified": true
+    },
+    {
+      "doc_id": "05",
+      "quote": "We've notified the prescriber's office.",
+      "verified": true
+    },
+    {
+      "doc_id": "02",
+      "quote": "Start clobazam 5 mg nightly.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Clinic will contact the family to schedule.",
+      "verified": true
+    },
+    {
+      "doc_id": "05",
+      "quote": "Reply 1 for status.",
+      "verified": true
+    },
+    {
+      "doc_id": "01",
+      "quote": "You may appeal within 60 days of the date of this notice.",
+      "verified": true
+    },
+    {
+      "doc_id": "06",
+      "quote": "I'm happy to write a progress letter for the appeal.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Approved November 5.",
+      "verified": true
+    },
+    {
+      "doc_id": "09",
+      "quote": "Next available evaluation slots: November 12, November 19, December 3.",
+      "verified": true
+    },
+    {
+      "doc_id": "05",
+      "quote": "Lily's new prescription needs prior authorization from her insurance.",
+      "verified": true
+    }
+  ],
+  "meta": {
+    "mode": "live",
+    "model": "claude-sonnet-5-5",
+    "ms": 19713,
+    "usage": {
+      "input_tokens": 5796,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3326,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "at": "2026-11-06T19:06:59.794Z",
+    "docIds": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ]
+  }
+}

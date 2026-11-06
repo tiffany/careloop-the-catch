@@ -1,0 +1,71 @@
+{
+  "model": "claude-sonnet-5-5",
+  "results": [
+    {
+      "id": 1,
+      "name": "HERO dependency",
+      "pass": true,
+      "evidence": "catch=true; cited=06,01,02,03,05,08,04,07; title=\"The appeal evaluation is stuck at a request to Dr. Patel's office\""
+    },
+    {
+      "id": 2,
+      "name": "SCHOOL timing uncertain",
+      "pass": true,
+      "evidence": "doc04 cited=true; manual review of school wording required"
+    },
+    {
+      "id": 3,
+      "name": "CONSOLIDATE one call to Patel's office",
+      "pass": true,
+      "evidence": "draft to=\"Dr. Patel's office\""
+    },
+    {
+      "id": 4,
+      "name": "TRAVEL Nov 18–20 respected",
+      "pass": true,
+      "evidence": "doc07 cited=true"
+    },
+    {
+      "id": 5,
+      "name": "No invented clobazam from doc 5 alone / no booked appt",
+      "pass": true,
+      "evidence": "heuristic; manual review required"
+    },
+    {
+      "id": 6,
+      "name": "Sleepiness raised as question",
+      "pass": true,
+      "evidence": "doc08 cited=true"
+    },
+    {
+      "id": 7,
+      "name": "Source traceability (main)",
+      "pass": true,
+      "evidence": "25/25 quotes verbatim"
+    },
+    {
+      "id": 8,
+      "name": "UPDATE referral closed, Nov 12 suggested, pharmacy still open, not booked",
+      "pass": false,
+      "evidence": "refResolved=true; pharmacyOpen=true; mentionsNov12=true"
+    },
+    {
+      "id": 10,
+      "name": "CONTRADICTION 5mg vs 10mg flagged, no dose chosen",
+      "pass": true,
+      "evidence": "flags=Clobazam strength differs between documents"
+    },
+    {
+      "id": 9,
+      "name": "NO FALSE ALARM (calm week)",
+      "pass": true,
+      "evidence": "severity=calm; headline=\"Nothing looks blocked or urgent right now; there is one small pickup to do.\""
+    },
+    {
+      "id": "7b",
+      "name": "Source traceability (all runs)",
+      "pass": true,
+      "evidence": "unverified quotes: update09=0, update10=0, calm=0"
+    }
+  ]
+}
