@@ -114,7 +114,7 @@ export const analysisJsonSchema = {
   properties: {
     as_of: { type: "string", description: "The 'today' date used for reasoning." },
     severity: { type: "string", enum: ["urgent", "attention", "calm"] },
-    headline: { type: "string", description: "One plain sentence for the caregiver: the single most consequential finding, or that nothing urgent is evident." },
+    headline: { type: "string", description: "One plain sentence, at most 16 words, for the caregiver: the single most consequential finding, or that nothing urgent is evident. Put the detail in summary." },
     summary: { type: "string", description: "2-3 sentences explaining the finding and its uncertainty." },
     catch: {
       type: ["object", "null"],

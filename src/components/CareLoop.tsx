@@ -381,7 +381,7 @@ function Results({
         <p className={`text-sm ${calm ? "text-ok" : "text-thread"}`}>
           {calm ? "No urgent blockers found" : a.severity === "urgent" ? "The catch: act this week" : "The catch: worth your attention"}
         </p>
-        <h1 className="mt-3 max-w-[24ch] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">{a.headline}</h1>
+        <h1 className={`mt-3 font-bold leading-[1.08] tracking-tight ${a.headline.length > 110 ? "max-w-[34ch] text-3xl sm:text-4xl" : "max-w-[26ch] text-4xl sm:text-5xl"}`}>{a.headline}</h1>
         <p className={`mt-5 max-w-[68ch] text-lg ${calm ? "text-muted" : "text-sheet/80"}`}>{a.summary}</p>
 
         {a.catch && (
