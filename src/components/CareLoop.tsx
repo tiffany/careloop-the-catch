@@ -140,7 +140,7 @@ export default function CareLoop() {
           <aside className="lg:sticky lg:top-6 lg:self-start">
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-semibold">
-                {scenario === "calm" ? "A calm week" : scenario === "main" ? "Maya's week" : "This week"}
+                {scenario === "calm" ? "A calm week" : scenario === "main" ? "Maya's week: Lily's care" : "This week"}
               </h2>
               <span className="text-sm text-muted">{docs.length} documents</span>
             </div>
@@ -282,7 +282,11 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
       <h1 className="max-w-[17ch] text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
         Eight messages. One thread nobody is holding.
       </h1>
-      <p className="mt-6 max-w-[58ch] text-lg text-muted">
+      <p className="mt-6 max-w-[58ch] text-lg">
+        Maya Chen works full time, manages care for her daughter Lily, 12, and helps her mother-in-law
+        through recovery after breast cancer. This is one week of Lily&apos;s paperwork.
+      </p>
+      <p className="mt-4 max-w-[58ch] text-lg text-muted">
         A denial letter, a portal screen, a pharmacy text, a school email. Each looks routine on its own.
         CareLoop reads them together, finds what one is quietly waiting on another, and shows you the exact
         words that prove it.
@@ -293,6 +297,7 @@ function Intro({ onLoad, onPaste }: { onLoad: (s: "main" | "calm") => void; onPa
           className="rounded-full bg-ink px-7 py-4 text-lg font-semibold text-sheet shadow-[0_6px_0_var(--color-thread)] transition active:translate-y-[3px] active:shadow-[0_3px_0_var(--color-thread)]"
         >
           Load Maya&apos;s week
+          <span className="block text-sm font-normal text-sheet/75">Lily&apos;s care, 8 documents</span>
         </button>
         <button onClick={() => onLoad("calm")} className="rounded-full border border-ink px-6 py-4 text-lg">
           Load a calm week
