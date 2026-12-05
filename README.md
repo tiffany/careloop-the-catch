@@ -16,7 +16,6 @@ CareLoop is an experiment in cross-document reasoning: finding an important depe
 - **Read the implementation:** [model call, validation and quote checks](src/lib/analyze.ts) and [structured schema](src/lib/schema.ts).
 - **Inspect the evaluation:** [10 checks from one recorded live run](evals/RESULTS.md), including manual checks and a corrected evaluator bug.
 - **Try it locally:** setup instructions below.
-- **Demo video (2 min):** https://youtu.be/SRCJR7jy9fU
 
 The prototype uses fictional documents, not real patient records. It is not a production service.
 
