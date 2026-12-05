@@ -19,6 +19,8 @@ CareLoop is an experiment in cross-document reasoning: finding an important depe
 
 The prototype uses fictional documents, not real patient records. It is not a production service.
 
+https://github.com/user-attachments/assets/64f4104f-4e33-494e-aef6-d1ff56464495
+
 ![The Catch](docs/screenshots/catch.png)
 
 ![Intro](docs/screenshots/intro.png)
