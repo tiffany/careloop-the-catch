@@ -16,7 +16,7 @@ CareLoop is an experiment in cross-document reasoning: finding an important depe
 - **Read the implementation:** [model call, validation and quote checks](src/lib/analyze.ts) and [structured schema](src/lib/schema.ts).
 - **Inspect the evaluation:** [10 checks from one recorded live run](evals/RESULTS.md), including manual checks and a corrected evaluator bug.
 - **Try it locally:** setup instructions below.
-- **Demo video (2 min):** https://youtu.be/SRCJR7jy9fU (synthetic narration; access may temporarily be restricted).
+- **Demo video (2 min):** https://youtu.be/SRCJR7jy9fU
 
 The prototype uses fictional documents, not real patient records. It is not a production service.
 
@@ -107,3 +107,7 @@ This prototype uses **synthetic data only** and is **not HIPAA-compliant**. It d
 ## Why this matters for women and economic mobility
 
 Of the 63 million family caregivers in the US, 61% are women, and 70% of those aged 18–64 also hold jobs ([AARP & National Alliance for Caregiving, *Caregiving in the US 2025*](https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html)). The invisible administrative work of caregiving (chasing referrals, decoding denials, reconciling a pharmacy text with a visit summary) falls disproportionately on women, and it is often what pushes a working mother to cut hours or step back from a career. Maya is holding her daughter's care and her mother's recovery at once; the cost isn't any single task but the vigilance of keeping every thread in her head. CareLoop is an illustrative workflow for carrying that vigilance: it surfaces the one connection that matters, shows its evidence, and leaves the decision with her. We make no quantified claims about time or money saved.
+
+---
+
+© 2026 Tiffany Lin. All rights reserved. Source shared for review; not licensed for reuse.
