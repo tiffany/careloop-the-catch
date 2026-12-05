@@ -6,7 +6,19 @@ CareLoop reads a week of a family caregiver's paperwork together (an insurance d
 
 Built by **Tiffany Lin** in one morning for the Anthropic Women in AI Hackathon, with Claude Code. **All documents are fictional.**
 
-**▶ Demo video (2 min):** https://youtu.be/SRCJR7jy9fU *(narration is a synthetic voice)*
+## Start here
+
+What if the most useful thing AI could tell you was something you didn't know to ask?
+
+CareLoop is an experiment in cross-document reasoning: finding an important dependency across ordinary messages, checking its evidence, and updating the plan when new information arrives. Care coordination is the first test case for a broader question: how can AI help people manage complex, ongoing responsibilities without creating more work for them?
+
+- **See the experience:** screenshots and the walkthrough below.
+- **Read the implementation:** [model call, validation and quote checks](src/lib/analyze.ts) and [structured schema](src/lib/schema.ts).
+- **Inspect the evaluation:** [10 checks from one recorded live run](evals/RESULTS.md), including manual checks and a corrected evaluator bug.
+- **Try it locally:** setup instructions below.
+- **Demo video (2 min):** https://youtu.be/SRCJR7jy9fU (synthetic narration; access may temporarily be restricted).
+
+The prototype uses fictional documents, not real patient records. It is not a production service.
 
 ![The Catch](docs/screenshots/catch.png)
 
@@ -52,7 +64,7 @@ actions · approval-gated draft · board
 - `demo-data/`: the synthetic documents (`helen/` adds Maya's mother); `evals/EXPECTED.md`: the evaluation plan
 - `skills/open-loops/SKILL.md`: the same caregiver-reading rules packaged as a reusable Claude skill
 
-**Evidence is checked, not trusted.** Every quote Claude cites is matched against the source text on the server. The header shows "N of M quotes found word-for-word," and any quote that doesn't match is flagged in red in the UI.
+**Evidence is checked, not trusted.** The server checks each cited quote against its source text, allowing whitespace normalization. The interface flags unmatched quotes. This establishes whether the quoted text is present, not whether the model's interpretation or conclusion is correct.
 
 **Human in the loop.** The draft is editable and must be explicitly approved. Approving it only copies text; CareLoop never calls, sends, or books anything.
 
@@ -86,7 +98,7 @@ One live run of each scenario on 2026-11-06 (`claude-sonnet-5-5`). Full table wi
 
 This prototype uses **synthetic data only** and is **not HIPAA-compliant**. It doesn't claim to be. Our understanding, which is not legal advice:
 
-- **Today:** there's no database. Documents live only in the browser tab and are sent to the Claude API for analysis. The API key stays server-side. Nothing is sent to anyone else, and nothing is shared, called or booked without the caregiver's approval.
+- **Today:** there's no database. Documents live only in the browser tab and are sent to the Claude API for analysis. The API key stays server-side. The analysis requires sending documents to the model API; the prototype does not send messages to care providers, make calls or book appointments. Approval only copies a draft.
 - **HIPAA scope:** HIPAA governs covered entities (providers, health plans, clearinghouses) and their business associates. A tool a family uses to organize its own documents is generally outside HIPAA, but consumer health apps can fall under the FTC Health Breach Notification Rule and state laws such as Washington's My Health My Data Act and California's CCPA/CPRA.
 - **If CareLoop worked with clinics or insurers,** it would likely become a business associate and need Business Associate Agreements, including with its AI provider (Anthropic offers HIPAA-eligible API arrangements under a BAA; terms to be confirmed).
 - **Consent differs by person:** a parent is generally a minor's personal representative (with state exceptions for some adolescent care). An adult such as Helen must authorize access herself, for example through patient-portal proxy access.
